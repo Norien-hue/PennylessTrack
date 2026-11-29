@@ -17,7 +17,7 @@ retrieve ```{"status":"ok"}```.
 
 ## Technologies
 - Rust (The programming language)
-- Rust API (A FastAPI inspired library)
+- Axum, a framework for Rust REST API's
 
 ## Instalation
 Not yet posible
@@ -28,6 +28,6 @@ Not yet posible
 - [ ] Add build workflow
 - [x] Add License
 - [x] Implement Dependabot
-- [ ] Create API
+- [x] Create API
 - [x] Add signing with GPG keys
 - [x] Add Semgrep workflow
