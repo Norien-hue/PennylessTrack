@@ -1,7 +1,10 @@
 [package]
-name = "PennylessTrack"
+name = "pennyless_track"  # antes: PennylessTrack
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
 
 [dependencies]
-libc = "0.2"
+rustapi-rs = "0.1"  # o la versión exacta que estés usando
+tokio = { version = "1", features = ["full"] }  # <-- Añadido
+
+[dev-dependencies]
