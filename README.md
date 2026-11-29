@@ -13,7 +13,7 @@
 
 ## Description
 The only current purpose of this project is to make a REST api 
-retrieve ```{"status":"ok"}```.
+retrieve ```{"version":<version of program>}```.
 
 ## Technologies
 - Rust (The programming language)
