@@ -30,4 +30,4 @@ Not yet posible
 - [x] Implement Dependabot
 - [ ] Create API
 - [x] Add signing with GPG keys
-- [ ] Add Semgrep workflow
+- [x] Add Semgrep workflow
