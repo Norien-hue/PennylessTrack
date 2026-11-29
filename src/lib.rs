@@ -19,7 +19,7 @@ pub struct VersionResponse {
 
 pub async fn version() -> Json<VersionResponse> {
     Json(VersionResponse {
-        version: env!("CARGO_PKG_VERSION").to_string(),
+        version: String::from(env!("CARGO_PKG_VERSION")),
     })
 }
 
