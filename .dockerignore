@@ -1,0 +1,20 @@
+# Rust
+**/target
+
+# Logs
+**/*.log
+**/*program.log
+
+# Bases de datos locales
+**/*.db
+
+# Secretos y configuración sensible
+**/secrets
+**/*secrets.txt
+**/.env
+**/*.env
+**/environment
+
+# Git y CI
+.git/
+.github/
