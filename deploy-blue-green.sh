@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ====== CONFIGURACIÓN ======
-IMAGE="ghcr.io/norien-hue/pennyless-track:latest"
+IMAGE="ghcr.io/norien-hue/pennylesstrack:latest"
 APP_INTERNAL_PORT="3000"   # Puerto interno de Axum
 # ===========================
 
@@ -37,7 +37,7 @@ target_container="app-$target"
 docker pull "$IMAGE" >/dev/null
 
 candidate_id="$(docker image inspect --format '{{.Id}}' "$IMAGE")"
-active_id="$(docker inspect --format '{{.Image}}' "$active_container" 2>/dev/null || true)"
+active_id="$(docker inspect --format '{{.Image}}' "$active_container")"
 
 if [[ "$candidate_id" == "$active_id" ]]; then
     echo "Sin cambios: $IMAGE ya está desplegada ($candidate_id)"
@@ -52,12 +52,14 @@ docker run -d \
     --name "$target_container" \
     --restart unless-stopped \
     -p "127.0.0.1:${target_port}:${APP_INTERNAL_PORT}" \
-    "$IMAGE" >/dev/null
+    "$IMAGE"
 
 healthy=0
 for attempt in {1..30}; do
-    if curl --fail --silent --max-time 2 "http://127.0.0.1:${target_port}/health" >/dev/null 2>&1 \
-       && curl --fail --silent --max-time 2 "http://127.0.0.1:${target_port}/version" >/dev/null 2>&1; then
+    if curl --fail --silent --show-error --max-time 2 \
+       "http://127.0.0.1:${target_port}/health" >/dev/null 2>&1 &&
+       curl --fail --silent --show-error --max-time 2 \
+       "http://127.0.0.1:${target_port}/version" >/dev/null 2>&1; then
         healthy=1
         break
     fi
@@ -71,27 +73,27 @@ if [[ "$healthy" -ne 1 ]]; then
     exit 1
 fi
 
-version="$(curl --fail --silent "http://127.0.0.1:${target_port}/version")"
+version="$(curl --fail --silent --show-error \
+    "http://127.0.0.1:${target_port}/version")"
 
 backup="$(mktemp)"
 cp "$UPSTREAM_FILE" "$backup"
 
-printf 'upstream app_backend {\n    server 127.0.0.1:%s;\n}\n' "$target_port" > "$UPSTREAM_FILE"
+printf 'upstream app_backend {\n    server 127.0.0.1:%s;\n}\n' \
+    "$target_port" > "$UPSTREAM_FILE"
 
-if ! nginx -t >/dev/null 2>&1; then
+if ! nginx -t; then
     cp "$backup" "$UPSTREAM_FILE"
     rm -f "$backup"
     docker rm -f "$target_container" >/dev/null 2>&1 || true
-    echo "Nginx rechazó la configuración; se revierte" >&2
     exit 1
 fi
 
 if ! systemctl reload nginx; then
     cp "$backup" "$UPSTREAM_FILE"
-    nginx -t >/dev/null 2>&1 && systemctl reload nginx || true
+    nginx -t && systemctl reload nginx || true
     rm -f "$backup"
     docker rm -f "$target_container" >/dev/null 2>&1 || true
-    echo "Falló la recarga de Nginx; se revierte" >&2
     exit 1
 fi
 
