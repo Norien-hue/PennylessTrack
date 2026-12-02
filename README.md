@@ -25,7 +25,7 @@ Not yet posible
 ## Roadmap
 - [x] Add .gitignore
 - [x] Protect main branch
-- [ ] Add build workflow
+- [x] Add build workflow
 - [x] Add License
 - [x] Implement Dependabot
 - [x] Create API
