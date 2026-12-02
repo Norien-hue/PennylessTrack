@@ -8,7 +8,7 @@ pub struct HealthResponse {
 
 pub async fn health() -> Json<HealthResponse> {
     Json(HealthResponse {
-        status: "ok".to_string(),
+        status: "not_k".to_string(),
     })
 }
 
