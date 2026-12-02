@@ -1,4 +1,4 @@
-use axum::{routing::get, Json, Router};
+use axum::{Json, Router, http::StatusCode, routing::get};
 use serde::Serialize;
 
 #[derive(Serialize)]
@@ -6,10 +6,10 @@ pub struct HealthResponse {
     pub status: String,
 }
 
-pub async fn health() -> Json<HealthResponse> {
-    Json(HealthResponse {
-        status: "not_k".to_string(),
-    })
+pub async fn health() -> (StatusCode, Json<HealthResponse>) {
+    (StatusCode::INTERNAL_SERVER_ERROR, Json(HealthResponse {
+        status: "error".to_string(),
+    }))
 }
 
 #[derive(Serialize)]
